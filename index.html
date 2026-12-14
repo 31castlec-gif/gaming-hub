@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyHub Games</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="StudyHub home">
+      <span class="brand-icon" aria-hidden="true">S</span>
+      <span>StudyHub</span>
+    </a>
+    <form class="global-search" id="globalSearch" role="search">
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Search games and apps" aria-label="Search games and apps" autocomplete="off">
+      <button type="submit">Search</button>
+      <div class="search-results" id="searchResults" aria-live="polite" hidden></div>
+    </form>
+    <nav class="topnav" aria-label="Main navigation">
+      <a class="active" href="#apps">Apps</a>
+      <a href="#favorites">Favorites</a>
+    </nav>
+    <div class="account">
+      <button class="avatar" aria-label="Account">N</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div>
+        <p class="date" id="dateLabel">Today</p>
+        <h1>Good morning, Niko</h1>
+      </div>
+      <button class="add-button" id="addButton" aria-label="Add app">＋</button>
+    </section>
+
+    <section class="app-section" id="apps">
+      <div class="section-heading">
+        <h2>Recommended apps</h2>
+        <button id="sortButton" type="button">Recently used <span>⌄</span></button>
+      </div>
+      <div class="app-grid" id="appGrid">
+        <button class="app-card" data-name="Neon Dash" data-category="arcade">
+          <span class="app-preview neon-preview"><span class="neon-track"></span><span class="neon-player"></span></span>
+          <span class="app-meta"><strong>Neon Dash</strong><small>Arcade · Instant play</small></span>
+          <span class="open-dot">›</span>
+        </button>
+
+        <button class="app-card" data-name="Fortnite" data-category="action">
+          <span class="app-preview fortnite-preview"><span class="sun"></span><span class="island"></span></span>
+          <span class="app-meta"><strong>Fortnite</strong><small>Official website</small></span>
+          <span class="open-dot">↗</span>
+        </button>
+
+        <button class="app-card" data-name="Call of Duty" data-category="action">
+          <span class="app-preview cod-preview"><span class="soldier"></span></span>
+          <span class="app-meta"><strong>Call of Duty</strong><small>Official website</small></span>
+          <span class="open-dot">↗</span>
+        </button>
+
+        <button class="app-card" data-name="Sky Runner" data-category="arcade">
+          <span class="app-preview sky-preview"><span class="skyline"></span><span class="runner"></span></span>
+          <span class="app-meta"><strong>Sky Runner</strong><small>Arcade · Instant play</small></span>
+          <span class="open-dot">›</span>
+        </button>
+
+        <button class="app-card" data-name="Block Puzzle" data-category="puzzle">
+          <span class="app-preview puzzle-preview"><span></span><span></span><span></span><span></span></span>
+          <span class="app-meta"><strong>Block Puzzle</strong><small>Puzzle · Instant play</small></span>
+          <span class="open-dot">›</span>
+        </button>
+
+        <button class="app-card" data-name="Table Tennis" data-category="sports">
+          <span class="app-preview tennis-preview"><span class="table"></span><span class="ball"></span></span>
+          <span class="app-meta"><strong>Table Tennis</strong><small>Sports · Instant play</small></span>
+          <span class="open-dot">›</span>
+        </button>
+
+        <button class="app-card" data-name="Roblox" data-category="action">
+          <span class="app-preview roblox-preview"><span class="roblox-cube one"></span><span class="roblox-cube two"></span></span>
+          <span class="app-meta"><strong>Roblox</strong><small>Official website</small></span>
+          <span class="open-dot">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="favorites" id="favorites">
+      <div class="section-heading">
+        <h2>Quick access</h2>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" data-name="Neon Dash"><span class="quick-icon purple">N</span><span><strong>Neon Dash</strong><small>Play now</small></span></button>
+        <button class="quick-card" data-name="Block Puzzle"><span class="quick-icon yellow">B</span><span><strong>Block Puzzle</strong><small>Play now</small></span></button>
+        <button class="quick-card" data-name="Sky Runner"><span class="quick-icon green">S</span><span><strong>Sky Runner</strong><small>Play now</small></span></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="gameModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-window">
+      <header class="modal-header">
+        <div><span class="live-dot"></span><strong id="modalTitle">Neon Dash</strong></div>
+        <button id="closeModal" aria-label="Close">×</button>
+      </header>
+      <div class="game-stage">
+        <canvas id="gameCanvas" width="760" height="430"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+          <div class="overlay-mark">◆</div>
+          <h3 id="overlayTitle">Neon Dash</h3>
+          <p>Use arrow keys or WASD to move</p>
+          <button id="startGame" type="button">Start game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
